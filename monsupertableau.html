@@ -689,8 +689,27 @@ element.classList.remove("active")	    $(element).removeClass("active")
         .on("mouseout", onRowMouseOut);
     </script>  -->
     <script>
+    //Initialiser DataTables (Transforme le tableau)
+    //Enregistrer DataTables dans une variable
+    //let table = $("table").DataTable();
+    let table = $("table").DataTable({
 
-    let table = $("table").DataTable();
+    "language": {
+
+        "lengthMenu": "Affichage de _MENU_ enregistrements par page",
+
+        "zeroRecords": "Rien trouvé… Désolé!",
+
+        "info": "Affichage de la page _PAGE_ de _PAGES_",
+
+        "infoEmpty": "Aucun enregistrement disponible",
+
+        "infoFiltered": "(filtré à partir d’un maximum de _MAX_ enregistrement)",
+
+        "search": "Recherche: "
+    }
+
+});
 
     function refreshSelectionText(count) {
 
