@@ -16,8 +16,8 @@
       type="text/css"
       href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.min.css">
 
-
-    <style type="text/css">
+<!-- Pourquoi ? Parce que DataTables possède déjà sa propre feuille de style. -->
+    <!-- <style type="text/css">
         table {
             border-collapse: collapse;
         }
@@ -29,17 +29,17 @@
         tr {
             cursor: pointer;
         }
-    </style>
+    </style> -->
     
 </head>
-JavaScript	                            jQuery
+<!-- JavaScript	                            jQuery
 document.getElementById("selection")    $("#selection")
 document.getElementsByTagName("tr")	    $("tr")
 element.innerText = "Bonjour"	        $(element).text("Bonjour")
 element.style.color = "red"	            $(element).css("color", "red")
 addEventListener("click", ...)	        .on("click", ...)
 element.classList.add("active")	        $(element).addClass("active")
-element.classList.remove("active")	    $(element).removeClass("active")
+element.classList.remove("active")	    $(element).removeClass("active") -->
 <body>
 
     <h1>Mon super tableau</h1>
