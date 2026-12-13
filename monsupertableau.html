@@ -19,7 +19,7 @@
     
 </head>
 JavaScript	                            jQuery
-document.getElementById("selection")    $("#selection") 
+document.getElementById("selection")    $("#selection")
 document.getElementsByTagName("tr")	    $("tr")
 element.innerText = "Bonjour"	        $(element).text("Bonjour")
 element.style.color = "red"	            $(element).css("color", "red")
@@ -511,61 +511,40 @@ element.classList.remove("active")	    $(element).removeClass("active")
             </tr>
         </tfoot>
     </table>
+ 
 
-     <script>
+    //JavaScript//
+     <!-- <script>
         ////Déclarer les variables
         let clickElements = [];
         let elements = document.getElementsByTagName("tr");
         //let selectionText = document.getElementById("selection"); //ce trouve maintenant dans la fonction
 
-        //Créer une fonction refreshSelectionText pour compteur AVEC JAVA
-        //function refreshSelectionText(count) {
+        //Créer une fonction refreshSelectionText pour compteur
+        function refreshSelectionText(count) {
 
-        //let selectionText = document.getElementById("selection");
+        let selectionText = document.getElementById("selection");
 
-       // if (count > 1)
-            //selectionText.innerText = count + " éléments sélectionnés";
-        //else
-           // selectionText.innerText = count + " élément sélectionné";
-    //}
-            //Créer une fonction refreshSelectionText pour compteur AVEC JQUEURY
-            function refreshSelectionText(count) {
+        if (count > 1)
+            selectionText.innerText = count + " éléments sélectionnés";
+        else
+            selectionText.innerText = count + " élément sélectionné";
+    }
+        //Créer une fonction changeStyle 
+        function changeStyle(element, backgroundColor, fontWeight, border) {
 
-            if (count > 1)
-                $("#selection").text(count + " éléments sélectionnés");
-            else
-                $("#selection").text(count + " élément sélectionné");
+        if (backgroundColor !== null) {
+            element.style.backgroundColor = backgroundColor;
         }
-        //Créer une fonction changeStyle AVEC JAVA
-        //function changeStyle(element, backgroundColor, fontWeight, border) {
 
-        //if (backgroundColor !== null) {
-            //element.style.backgroundColor = backgroundColor;
-        //}
-
-        //if (fontWeight !== null) {
-            //element.style.fontWeight = fontWeight;
-        //}
+        if (fontWeight !== null) {
+            element.style.fontWeight = fontWeight;
+        }
         //Ajouter un quatrième paramètre intégrer la bordure dans cette même fonction.
-       // if (border !== null) {
-        //element.style.border = border;
-   //}
-    //}
-          //Créer une fonction changeStyle AVEC JQUEURY
-            function changeStyle(element, backgroundColor, fontWeight, border) {
-
-            if (backgroundColor !== null) {
-                $(element).css("background-color", backgroundColor);
-            }
-
-            if (fontWeight !== null) {
-                $(element).css("font-weight", fontWeight);
-            }
-
-            if (border !== null) {
-                $(element).css("border", border);
-            }
-        }
+        if (border !== null) {
+        element.style.border = border;
+    }
+    }
 
         //Parcourir toutes les lignes
         for (let i = 0; i < elements.length; i++) {
@@ -632,7 +611,50 @@ element.classList.remove("active")	    $(element).removeClass("active")
         });
     }
         
-     </script>
+     </script> -->
+
+     //jQuery//
+    <script>
+        function refreshSelectionText(count){
+            if(count > 1)
+                $("#selection").text(count + " éléments sélectionnés");
+            else 
+                $("#selection").text(count + " élément sélectionné");        
+        }
+            
+        function changeStyle(element, backgroundColor, fontWeight, border){
+            if(backgroundColor!== null){
+                $(element).css("background-color", backgroundColor);
+            }
+            if(fontWeight !== null){
+                $(element).css("font-weight", fontWeight);
+            }
+            if(border !== null){
+                $(element).css("border", border);
+            }
+        }
+
+        let clickElements = [];
+        
+        $("tr").on("click",function(){
+            let target = this;
+            let targetIndex = clickElements.indexOf(target);
+            if(targetIndex === -1){
+                changeStyle(target, "lightblue", "900", null);
+                clickElements.push(target);
+                refreshSelectionText(clickElements.length);
+            }
+            else{
+                changeStyle(target, "white", "500", null);
+                clickElements.splice(targetIndex,1);
+                refreshSelectionText(clickElements.length);
+            }
+        }).on("mouseover", function(){
+            changeStyle(this, null, null, "1px solid #888");
+        }).on("mouseout", function(){
+            changeStyle(this, null, null, "");       
+        });        
+    </script>
 
 </body>
 
