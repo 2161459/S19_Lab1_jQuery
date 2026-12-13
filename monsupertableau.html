@@ -508,18 +508,20 @@
         let clickElements = [];
         let elements = document.getElementsByTagName("tr");
         let selectionText = document.getElementById("selection");
+
+        function refreshSelectionText(count) {
+
+        let selectionText = document.getElementById("selection");
+
+        if (count > 1)
+            selectionText.innerText = count + " éléments sélectionnés";
+        else
+            selectionText.innerText = count + " élément sélectionné";
+    }
+
         //Parcourir toutes les lignes
         for (let i = 0; i < elements.length; i++) {
         let element = elements[i];
-
-        //Les événements de la souris/Modifier les bordures lorsqu'on survole une ligne
-        element.addEventListener("mouseover", function() {
-            this.style.border = "1px solid #888";
-        });
-
-        element.addEventListener("mouseout", function() {
-            this.style.border = "";
-        });
 
         //Ajouter un événement click
         element.addEventListener("click", function(event) {
@@ -550,6 +552,14 @@
             else
                 selectionText.innerText = clickElements.length + " élément sélectionné";
             }
+        });
+        //Les événements de la souris/Modifier les bordures lorsqu'on survole une ligne
+        element.addEventListener("mouseover", function() {
+            this.style.border = "1px solid #888";
+        });
+
+        element.addEventListener("mouseout", function() {
+            this.style.border = "";
         });
     }
         
