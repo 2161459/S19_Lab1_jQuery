@@ -2,7 +2,21 @@
 <html>
 
 <head>
+    <!-- Importation de jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+     <!-- Importer DataTables -->
+     <!-- Importation de DataTables -->
+    <script type="text/javascript"
+        src="https://cdn.datatables.net/2.3.8/js/dataTables.min.js">
+    </script>
+
+    <!-- CSS de DataTables -->
+    <link rel="stylesheet"
+      type="text/css"
+      href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.min.css">
+
+
     <style type="text/css">
         table {
             border-collapse: collapse;
@@ -613,11 +627,9 @@ element.classList.remove("active")	    $(element).removeClass("active")
         
      </script> -->
 
-     //jQuery//
+     <!-- jQuery -->
      
-
-     
-    <script>
+    <!-- <script>
         function refreshSelectionText(count){
             if(count > 1)
                 $("#selection").text(count + " éléments sélectionnés");
@@ -639,6 +651,7 @@ element.classList.remove("active")	    $(element).removeClass("active")
 
         let clickElements = [];
         
+        //Créer la fonction onRowClick
         // $("tr").on("click",function(){
         function onRowClick(){ //Creer un nom
             let target = this;
@@ -653,11 +666,15 @@ element.classList.remove("active")	    $(element).removeClass("active")
                 clickElements.splice(targetIndex,1);
                 refreshSelectionText(clickElements.length);
             }
+        }
         // }).on("mouseover", function(){
         //     changeStyle(this, null, null, "1px solid #888");
         // }).on("mouseout", function(){
         //     changeStyle(this, null, null, "");       
          //}); 
+
+
+         //Créer les fonctions de survol
          function onRowMouseOver(){
             changeStyle(this, null, null, "1px solid #888");
         }
@@ -665,12 +682,38 @@ element.classList.remove("active")	    $(element).removeClass("active")
          function onRowMouseOut(){
             changeStyle(this, null, null, "");
         }    
-        }
+        
         $("tr")
         .on("click", onRowClick)
         .on("mouseover", onRowMouseOver)
         .on("mouseout", onRowMouseOut);
-    </script>
+    </script>  -->
+    <script>
+
+    let table = $("table").DataTable();
+
+    function refreshSelectionText(count) {
+
+        if (count > 1)
+            $("#selection").text(count + " éléments sélectionnés");
+        else
+            $("#selection").text(count + " élément sélectionné");
+    }
+
+    $("table tbody").on("click", "tr", function() {
+
+        $(this).toggleClass("selected");
+
+        refreshSelectionText(table.rows(".selected").data().length);
+
+    });
+
+</script>
+
+</body>
+</html>
+
+
 
 </body>
 
