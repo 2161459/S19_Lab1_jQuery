@@ -509,6 +509,7 @@
         let elements = document.getElementsByTagName("tr");
         //let selectionText = document.getElementById("selection"); //ce trouve maintenant dans la fonction
 
+        //Créer une fonction refreshSelectionText pour compteur
         function refreshSelectionText(count) {
 
         let selectionText = document.getElementById("selection");
@@ -517,6 +518,21 @@
             selectionText.innerText = count + " éléments sélectionnés";
         else
             selectionText.innerText = count + " élément sélectionné";
+    }
+        //Créer une fonction changeStyle 
+        function changeStyle(element, backgroundColor, fontWeight, border) {
+
+        if (backgroundColor !== null) {
+            element.style.backgroundColor = backgroundColor;
+        }
+
+        if (fontWeight !== null) {
+            element.style.fontWeight = fontWeight;
+        }
+        //Ajouter un quatrième paramètre intégrer la bordure dans cette même fonction.
+        if (border !== null) {
+        element.style.border = border;
+    }
     }
 
         //Parcourir toutes les lignes
@@ -530,8 +546,13 @@
             let targetIndex = clickElements.indexOf(target);
         //Sélectionner et désélectionner une ligne
             if (targetIndex === -1) {
-                target.style.backgroundColor = "lightblue";
-                target.style.fontWeight = "900";
+
+                //Avant fonction changestyle
+                //target.style.backgroundColor = "lightblue";
+                //target.style.fontWeight = "900";
+                changeStyle(target, "lightblue", "900", null);
+
+
                 clickElements.push(target); //push() : ajoute un élément dans un tableau.
        
              //Modifier le compteur sans fonction
@@ -546,8 +567,13 @@
             }
             //Sélectionner et désélectionner une ligne
             else {
-                target.style.backgroundColor = "white";
-                target.style.fontWeight = "500";
+
+                //Avant fonction changestyle
+                //target.style.backgroundColor = "white";
+                //target.style.fontWeight = "500";
+                changeStyle(target, "white", "500", null);
+
+
                 clickElements.splice(targetIndex, 1); //splice(index, 1) : retire un élément à l'index indiqué.
 
                 //Modifier le compteur sans fonction
@@ -562,11 +588,15 @@
         });
         //Les événements de la souris/Modifier les bordures lorsqu'on survole une ligne
         element.addEventListener("mouseover", function() {
-            this.style.border = "1px solid #888";
+            //Sans fonctions
+            //this.style.border = "1px solid #888";
+            changeStyle(this, null, null, "1px solid #888");
         });
 
         element.addEventListener("mouseout", function() {
-            this.style.border = "";
+            //Sans fonction
+            //this.style.border = "";
+            changeStyle(this, null, null, "");
         });
     }
         
