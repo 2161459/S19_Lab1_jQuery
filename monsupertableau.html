@@ -507,7 +507,7 @@
         ////Déclarer les variables
         let clickElements = [];
         let elements = document.getElementsByTagName("tr");
-        let selectionText = document.getElementById("selection");
+        //let selectionText = document.getElementById("selection"); //ce trouve maintenant dans la fonction
 
         function refreshSelectionText(count) {
 
@@ -534,11 +534,15 @@
                 target.style.fontWeight = "900";
                 clickElements.push(target); //push() : ajoute un élément dans un tableau.
        
-             //Modifier le compteur
-                if (clickElements.length > 1)
-                selectionText.innerText = clickElements.length + " éléments sélectionnés";
-            else
-                selectionText.innerText = clickElements.length + " élément sélectionné";
+             //Modifier le compteur sans fonction
+                //if (clickElements.length > 1)
+               // selectionText.innerText = clickElements.length + " éléments sélectionnés";
+            //else
+                //selectionText.innerText = clickElements.length + " élément sélectionné";
+
+            //Modifier le compteur avec fonction
+            refreshSelectionText(clickElements.length);
+
             }
             //Sélectionner et désélectionner une ligne
             else {
@@ -546,11 +550,14 @@
                 target.style.fontWeight = "500";
                 clickElements.splice(targetIndex, 1); //splice(index, 1) : retire un élément à l'index indiqué.
 
-                //Modifier le compteur
-                if (clickElements.length > 1)
-                selectionText.innerText = clickElements.length + " éléments sélectionnés";
-            else
-                selectionText.innerText = clickElements.length + " élément sélectionné";
+                //Modifier le compteur sans fonction
+                //if (clickElements.length > 1)
+                //selectionText.innerText = clickElements.length + " éléments sélectionnés";
+            //else
+                //selectionText.innerText = clickElements.length + " élément sélectionné";
+
+            //Modifier le compteur avec fonction
+            refreshSelectionText(clickElements.length);
             }
         });
         //Les événements de la souris/Modifier les bordures lorsqu'on survole une ligne
