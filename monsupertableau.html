@@ -18,7 +18,14 @@
     </style>
     
 </head>
-
+JavaScript	                            jQuery
+document.getElementById("selection")    $("#selection") 
+document.getElementsByTagName("tr")	    $("tr")
+element.innerText = "Bonjour"	        $(element).text("Bonjour")
+element.style.color = "red"	            $(element).css("color", "red")
+addEventListener("click", ...)	        .on("click", ...)
+element.classList.add("active")	        $(element).addClass("active")
+element.classList.remove("active")	    $(element).removeClass("active")
 <body>
 
     <h1>Mon super tableau</h1>
@@ -511,16 +518,24 @@
         let elements = document.getElementsByTagName("tr");
         //let selectionText = document.getElementById("selection"); //ce trouve maintenant dans la fonction
 
-        //Créer une fonction refreshSelectionText pour compteur
-        function refreshSelectionText(count) {
+        //Créer une fonction refreshSelectionText pour compteur AVEC JAVA
+        //function refreshSelectionText(count) {
 
-        let selectionText = document.getElementById("selection");
+        //let selectionText = document.getElementById("selection");
 
-        if (count > 1)
-            selectionText.innerText = count + " éléments sélectionnés";
-        else
-            selectionText.innerText = count + " élément sélectionné";
-    }
+       // if (count > 1)
+            //selectionText.innerText = count + " éléments sélectionnés";
+        //else
+           // selectionText.innerText = count + " élément sélectionné";
+    //}
+            //Créer une fonction refreshSelectionText pour compteur AVEC JQUEURY
+            function refreshSelectionText(count) {
+
+            if (count > 1)
+                $("#selection").text(count + " éléments sélectionnés");
+            else
+                $("#selection").text(count + " élément sélectionné");
+        }
         //Créer une fonction changeStyle 
         function changeStyle(element, backgroundColor, fontWeight, border) {
 
