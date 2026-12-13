@@ -614,6 +614,9 @@ element.classList.remove("active")	    $(element).removeClass("active")
      </script> -->
 
      //jQuery//
+     
+
+     
     <script>
         function refreshSelectionText(count){
             if(count > 1)
@@ -636,7 +639,8 @@ element.classList.remove("active")	    $(element).removeClass("active")
 
         let clickElements = [];
         
-        $("tr").on("click",function(){
+        // $("tr").on("click",function(){
+        function onRowClick(){ //Creer un nom
             let target = this;
             let targetIndex = clickElements.indexOf(target);
             if(targetIndex === -1){
@@ -649,11 +653,23 @@ element.classList.remove("active")	    $(element).removeClass("active")
                 clickElements.splice(targetIndex,1);
                 refreshSelectionText(clickElements.length);
             }
-        }).on("mouseover", function(){
+        // }).on("mouseover", function(){
+        //     changeStyle(this, null, null, "1px solid #888");
+        // }).on("mouseout", function(){
+        //     changeStyle(this, null, null, "");       
+         //}); 
+         function onRowMouseOver(){
             changeStyle(this, null, null, "1px solid #888");
-        }).on("mouseout", function(){
-            changeStyle(this, null, null, "");       
-        });        
+        }
+
+         function onRowMouseOut(){
+            changeStyle(this, null, null, "");
+        }    
+        }
+        $("tr")
+        .on("click", onRowClick)
+        .on("mouseover", onRowMouseOver)
+        .on("mouseout", onRowMouseOut);
     </script>
 
 </body>
