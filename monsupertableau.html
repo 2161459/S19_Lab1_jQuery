@@ -536,21 +536,36 @@ element.classList.remove("active")	    $(element).removeClass("active")
             else
                 $("#selection").text(count + " élément sélectionné");
         }
-        //Créer une fonction changeStyle 
-        function changeStyle(element, backgroundColor, fontWeight, border) {
+        //Créer une fonction changeStyle AVEC JAVA
+        //function changeStyle(element, backgroundColor, fontWeight, border) {
 
-        if (backgroundColor !== null) {
-            element.style.backgroundColor = backgroundColor;
-        }
+        //if (backgroundColor !== null) {
+            //element.style.backgroundColor = backgroundColor;
+        //}
 
-        if (fontWeight !== null) {
-            element.style.fontWeight = fontWeight;
-        }
+        //if (fontWeight !== null) {
+            //element.style.fontWeight = fontWeight;
+        //}
         //Ajouter un quatrième paramètre intégrer la bordure dans cette même fonction.
-        if (border !== null) {
-        element.style.border = border;
-    }
-    }
+       // if (border !== null) {
+        //element.style.border = border;
+   //}
+    //}
+          //Créer une fonction changeStyle AVEC JQUEURY
+            function changeStyle(element, backgroundColor, fontWeight, border) {
+
+            if (backgroundColor !== null) {
+                $(element).css("background-color", backgroundColor);
+            }
+
+            if (fontWeight !== null) {
+                $(element).css("font-weight", fontWeight);
+            }
+
+            if (border !== null) {
+                $(element).css("border", border);
+            }
+        }
 
         //Parcourir toutes les lignes
         for (let i = 0; i < elements.length; i++) {
