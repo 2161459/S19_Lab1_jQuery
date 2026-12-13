@@ -518,12 +518,20 @@
             if (targetIndex === -1) {
                 target.style.backgroundColor = "lightblue";
                 target.style.fontWeight = "900";
-                clickElements.push(target);
+                clickElements.push(target); //push() : ajoute un élément dans un tableau.
+                if (clickElements.length > 1)
+                selectionText.innerText = clickElements.length + " éléments sélectionnés";
+            else
+                selectionText.innerText = clickElements.length + " élément sélectionné";
             }
             else {
                 target.style.backgroundColor = "white";
                 target.style.fontWeight = "500";
-                clickElements.splice(targetIndex, 1);
+                clickElements.splice(targetIndex, 1); //splice(index, 1) : retire un élément à l'index indiqué.
+                if (clickElements.length > 1)
+                selectionText.innerText = clickElements.length + " éléments sélectionnés";
+            else
+                selectionText.innerText = clickElements.length + " élément sélectionné";
             }
         });
     }
